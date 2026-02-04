@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Contact - Hotel Paradise</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      --purple: black;
+      --green: #0b8a3c;
+      --border: #cfcfcf;
+      --page-padding: 28px;
+      --label-width: 120px;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    body {
+      margin: 0;
+      padding: var(--page-padding);
+      background: #fff;
+    }
+
+    header h1 {
+      color: var(--purple);
+      font-size: 48px;
+      margin: 6px 0 28px 0;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 980px;
+    }
+
+    h2 {
+      color: var(--purple);
+      font-size: 32px;
+      margin: 6px 0 16px 0;
+      font-weight: 700;
+    }
+
+    form {
+      border: 0;
+    }
+
+    fieldset {
+      border: 2px solid var(--border);
+      padding: 18px 22px;
+      margin-bottom: 14px;
+    }
+
+    legend {
+      padding: 0 8px;
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      margin: 14px 0;
+    }
+
+    label {
+      display: inline-block;
+      width: var(--label-width);
+      min-width: 110px;
+      font-size: 18px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="date"] {
+      font-size: 16px;
+      padding: 6px 8px;
+      border: 1px solid #999;
+      border-radius: 3px;
+      width: 320px;
+      box-sizing: border-box;
+    }
+
+    .small-input {
+      width: 160px;
+    }
+
+    .buttons {
+      margin-top: 8px;
+    }
+
+    /* button {
+      font-size: 14px;
+      padding: 6px 12px;
+      border: 2px solid #444;
+      background: #fff;
+      cursor: pointer;
+      margin-right: 8px;
+      border-radius: 4px;
+    } */
+
+    @media(max-width:680px) {
+      label {
+        width: 110px;
+        font-size: 16px;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"] {
+        width: 100%;
+      }
+
+      .row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Hotel Paradise</h1>
+    <nav>
+      <a href="Home.html">Home</a>
+      <a href="About.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Contact Us</h2>
+    <p>Have questions or want to make a reservation? Fill the form below:</p>
+
+    <header>
+      <h1>Hotel Reservation System</h1>
+    </header>
+
+    <main>
+      <h2>Reservation Form</h2>
+
+      <form name="myform" action="" onsubmit="return validateform()">
+        <fieldset>
+          <legend>Personal Information:</legend>
+
+          <div class="row">
+            <label for="fullname">Full Name:</label>
+            <input id="fullname" name="fullname" type="text" placeholder="Enter full name" required />
+          </div>
+
+          <div class="row">
+            <label for="address">Address:</label>
+            <input id="address" name="address" type="text" placeholder="Enter address" />
+          </div>
+
+          <div class="row">
+            <label for="contact">Contact No:</label>
+            <input id="contact" name="contact" type="tel" placeholder="e.g. +94 77 123 4567" />
+          </div>
+
+          <div class="row">
+            <label for="email">Email:</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" />
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Booking Information:</legend>
+
+          <div class="row">
+            <label for="checkin">Check-in:</label>
+            <input id="checkin" name="checkin" type="date" class="small-input" />
+          </div>
+
+          <div class="row">
+            <label for="checkout">Check-out:</label>
+            <input id="checkout" name="checkout" type="date" class="small-input" />
+          </div>
+
+          <div class="row">
+            <label for="guests">Guest Count:</label>
+            <input id="guests" name="guests" type="number" min="1" max="20" placeholder="1" class="small-input" />
+          </div>
+        </fieldset>
+
+        <div class="buttons">
+          <input type="submit" name="submit" value="BOOKING">
+          <input type="reset" name="reset" value="RESET">
+        </div>
+      </form>
+  </div>
+
+  <script>
+
+    function validateform() {
+
+      let fname = document.forms["myform"]["fullname"].value;
+      let address = document.forms["myform"]["address"].value;
+      let cnumber = document.forms["myform"]["contact"].value;
+      let email = document.forms["myform"]["email"].value;
+
+
+      let cin = document.forms["myform"]["checkin"].value;
+      let cout = document.forms["myform"]["checkout"].value;
+      let gcount = document.forms["myform"]["guests"].value;
+
+      if (fname == "") {
+        alert("Name Must be filled out");
+        return false;
+      }
+
+      if (address == "") {
+        alert("Address Must be filled out");
+        return false;
+      }
+
+      if (!/^\d{10}$/.test(cnumber)) {
+        alert("Contact number must contain exactly 10 digits");
+        return false;
+      }
+
+
+      if (!/^[^\s@]+@[^\s@]+\.com$/.test(email)) {
+        alert("E mail address  must be filled out (contain '@' and end with '.com')");
+        return false;
+      }
+
+
+      if (cin == "") {
+        alert("Check-in date must be filled out");
+        return false;
+      }
+
+
+      if (cout == "") {
+        alert("Check-out date must be filled out");
+        return false;
+      }
+
+
+      if (gcount == "") {
+        alert("Guest count must be a Filled out");
+        return false;
+      }
+
+
+      if (new Date(cout) <= new Date(cin)) {
+        alert("Check-out date must be after check-in date");
+        return false;
+      }
+
+      if (isNaN(gcount) || gcount < 0) {
+        alert("Guest count must be a positive number");
+        return false;
+      }
+
+      alert("Booking successful!");
+      document.querySelector("form").reset();
+
+      document.querySelector("form").addEventListener("submit", validateForm);
+    }
+
+
+
+  </script>
+
+  <footer>
+    <div style="display:flex; justify-content:space-between; padding:40px;">
+
+
+      <div>
+        <p><strong>THE Hotel Paradise</strong><br>
+          48, JANADHIPATHI MAWATHA,<br>
+          COLOMBO 01, SRI LANKA.</p>
+
+        <p>+94 112 421 221</p>
+
+        <p><strong>INQUIRIES:</strong><br>
+          INFO@THEPARADISEHOTEL.COM</p>
+
+        <p><strong>RESERVATIONS:</strong><br>
+          RESERVATIONS@THEPARADISEHOTEL.COM</p>
+
+
+
+        <div style="margin-top:20px;">
+          <a href="#"><img src="icons8-facebook-60.png" alt="Facebook" width="20"></a>
+          <a href="#"><img src="icons8-twitter-bird-48.png" alt="Twitter" width="20"></a>
+          <a href="#"><img src="icons8-instagram-logo-94.png" alt="Instagram" width="20"></a>
+        </div>
+      </div>
+
+
+      <div style="display:flex; gap:80px;">
+        <div>
+          <p>HOME</p>
+          <p>INDULGENCE</p>
+          <p>DINING</p>
+          <p>SENSES SPA</p>
+          <p>NEWS/MEDIA</p>
+          <p>CONTACT US</p>
+        </div>
+        <div>
+          <p>ACCOMMODATION</p>
+          <p>WEDDINGS</p>
+          <p>EXPERIENCES</p>
+          <p>LOCATION</p>
+          <p>INVESTOR RELATIONS</p>
+        </div>
+        <div>
+          <p>PROMOTIONS</p>
+          <p>MEETINGS</p>
+          <p>FACILITIES</p>
+          <p>GALLERY</p>
+          <p>OUTDOOR CATERING</p>
+        </div>
+      </div>
+
+    </div>
+
+
+  </footer>
+</body>
+
+</html>
